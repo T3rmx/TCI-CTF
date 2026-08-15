@@ -27,3 +27,25 @@ form.addEventListener("submit", async (e) => {
     resultEl.textContent = "Error";
   }
 });
+
+const resetBtn = document.getElementById("reset-btn");
+const resetStatus = document.getElementById("reset-status");
+if (resetBtn) {
+  resetBtn.addEventListener("click", async () => {
+    resetBtn.disabled = true;
+    resetStatus.textContent = "Resetting\u2026";
+    try {
+      const res = await fetch(`/api/reset/${window.CHALLENGE_ID}`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      resetStatus.textContent = data.ok
+        ? "Challenge reset \u2014 it is back to its initial state."
+        : "Reset failed \u2014 try again.";
+    } catch (err) {
+      resetStatus.textContent = "Reset failed \u2014 try again.";
+    } finally {
+      resetBtn.disabled = false;
+    }
+  });
+}

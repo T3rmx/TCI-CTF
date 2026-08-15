@@ -17,10 +17,6 @@ CREATE TABLE IF NOT EXISTS challenges (
     rules TEXT NOT NULL,
     hints TEXT NOT NULL
 );
-CREATE TABLE IF NOT EXISTS flags (
-    challenge_id TEXT PRIMARY KEY REFERENCES challenges(id),
-    value TEXT NOT NULL
-);
 CREATE TABLE IF NOT EXISTS submissions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     challenge_id TEXT NOT NULL,
@@ -47,10 +43,6 @@ def init_db(app):
     from .challenges import CHALLENGES
 
     os.makedirs(os.path.dirname(app.config["DB_PATH"]), exist_ok=True)
-
-    for flag_env in app.config["REQUIRED_FLAGS"]:
-        if not os.environ.get(flag_env):
-            raise RuntimeError(f"Missing required environment variable: {flag_env}")
 
     db = sqlite3.connect(app.config["DB_PATH"])
     try:
@@ -81,13 +73,6 @@ def init_db(app):
                     "\n".join(meta.get("hints", [])),
                 ),
             )
-        for flag_env in app.config["REQUIRED_FLAGS"]:
-            cid = flag_env.split("_", 1)[1].lower()
-            db.execute(
-                "INSERT INTO flags (challenge_id, value) VALUES (?, ?) "
-                "ON CONFLICT(challenge_id) DO UPDATE SET value=excluded.value",
-                (cid, os.environ[flag_env]),
-            )
         db.commit()
     finally:
         db.close()
@@ -105,13 +90,6 @@ def get_challenge(challenge_id):
     return get_db().execute(
         "SELECT * FROM challenges WHERE id = ?", (challenge_id,)
     ).fetchone()
-
-
-def get_flag(challenge_id):
-    row = get_db().execute(
-        "SELECT value FROM flags WHERE challenge_id = ?", (challenge_id,)
-    ).fetchone()
-    return row["value"] if row else None
 
 
 def record_submission(challenge_id, correct):

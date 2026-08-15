@@ -29,5 +29,5 @@ http://localhost:8002
 ## Hints
 
 1. Log in with the test account `alice / Password123!`.
-2. Watch the URL while you browse your own notes.
-3. Try changing the user identifier to view someone else's notes.
+2. After login, the URL shows `?user_id=1` — that identifier drives the notes page.
+3. Try changing the user identifier in the URL to view someone else's notes.

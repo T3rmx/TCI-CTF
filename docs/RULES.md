@@ -10,9 +10,11 @@
   - other challenge containers,
   - the host machine,
   - the Docker host / Docker socket.
-- Linux challenges are reached through the in-browser terminal only.
+- Linux challenges are reached over SSH from your own terminal
+  (`ssh player@localhost -p 2221` — ports 2221 / 2222 / 2223, password
+  `playerctf!`). Reset a box any time from its challenge page.
 - Everything required runs in containers; you do not need to install
-  application dependencies on your machine.
+  application dependencies on your machine (an SSH client is all you need).
 
 ## Project rules
 

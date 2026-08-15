@@ -5,7 +5,8 @@ from flask import Flask, g, redirect, render_template, request, session, url_for
 
 app = Flask(__name__)
 app.secret_key = os.environ["WEB02_SECRET"]
-FLAG = os.environ["FLAG_WEB02"]
+with open("/flag/flag.txt") as _f:
+    FLAG = _f.read().strip()
 DB = os.environ.get("WEB02_DB", "/data/app.db")
 
 
@@ -70,7 +71,7 @@ def login():
         return render_template("login.html", error="Invalid credentials")
     session["uid"] = row["id"]
     session["user"] = row["username"]
-    return redirect(url_for("notes"))
+    return redirect(url_for("notes", user_id=row["id"]))
 
 
 @app.route("/logout")
@@ -92,7 +93,11 @@ def notes():
         "SELECT * FROM notes WHERE user_id = ?", (user_id,)
     ).fetchall()
     return render_template(
-        "notes.html", user=session["user"], uid=session["uid"], notes=rows
+        "notes.html",
+        user=session["user"],
+        uid=session["uid"],
+        view_uid=user_id,
+        notes=rows,
     )
 
 

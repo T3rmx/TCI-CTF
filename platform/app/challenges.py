@@ -64,13 +64,15 @@ CHALLENGES = {
         "kind": "linux",
         "host": "linux01",
         "user": "player",
+        "ssh_port": 2221,
+        "password": "playerctf!",
         "description": (
             "You land in a small Alpine box as a low-privilege user. Someone left "
             "credentials lying around. Time to look carefully."
         ),
         "objective": "Enumerate the system, find another user's credentials, and read their flag.",
-        "target": "In-browser SSH terminal (this page)",
-        "rules": "Target is the terminal session. Single flag.",
+        "target": "ssh player@localhost -p 2221",
+        "rules": "Connect over SSH, then attack. Single flag. Reset the box on this page between attempts.",
         "hints": [
             "Start with /etc/passwd to list users.",
             "Loose config files often hold secrets — check /etc and /opt.",
@@ -85,13 +87,15 @@ CHALLENGES = {
         "kind": "linux",
         "host": "linux02",
         "user": "player",
+        "ssh_port": 2222,
+        "password": "playerctf!",
         "description": (
             "You have a limited user account on this box. Your sysadmin has granted "
             "a slightly-too-powerful sudo right."
         ),
         "objective": "Abuse the sudo misconfiguration to read the root-owned flag.",
-        "target": "In-browser SSH terminal (this page)",
-        "rules": "Target is the terminal session. Single flag.",
+        "target": "ssh player@localhost -p 2222",
+        "rules": "Connect over SSH, then attack. Single flag. Reset the box on this page between attempts.",
         "hints": [
             "Check what you can run with elevated privileges.",
             "GTFOBins lists standard escapes for common binaries.",
@@ -106,13 +110,15 @@ CHALLENGES = {
         "kind": "linux",
         "host": "linux03",
         "user": "player",
+        "ssh_port": 2223,
+        "password": "playerctf!",
         "description": (
             "A full attack chain: enumerate, find an overlooked writable area, and "
             "abuse a scheduled task that runs as root."
         ),
         "objective": "Escalate to root via a misconfigured cron job and read the flag.",
-        "target": "In-browser SSH terminal (this page)",
-        "rules": "Target is the terminal session. Single flag.",
+        "target": "ssh player@localhost -p 2223",
+        "rules": "Connect over SSH, then attack. Single flag. Reset the box on this page between attempts.",
         "hints": [
             "List scheduled jobs — crontabs can leak scripts.",
             "Check directory ownership, not just file permissions.",

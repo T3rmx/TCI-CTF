@@ -5,7 +5,24 @@ services:
     build: ./platform/keygen
     volumes:
       - ctf-keys:/keys
-      - ctf-pub:/pub
+      - ctf-reset-pub:/pub
+    networks:
+      - ctf-network
+    restart: "no"
+
+  ctf-flaggen:
+    build: ./platform/flaggen
+    depends_on:
+      ctf-keygen:
+        condition: service_completed_successfully
+    volumes:
+      - flag-web01:/flags/web01
+      - flag-web02:/flags/web02
+      - flag-web03:/flags/web03
+      - flag-linux01:/flags/linux01
+      - flag-linux02:/flags/linux02
+      - flag-linux03:/flags/linux03
+      - ctf-hashes:/hashes
     networks:
       - ctf-network
     restart: "no"
@@ -15,52 +32,61 @@ services:
     depends_on:
       ctf-keygen:
         condition: service_completed_successfully
+      ctf-flaggen:
+        condition: service_completed_successfully
     ports:
       - "8080:8080"
     environment:
       CTF_DB_PATH: /data/ctf.db
-      SSH_PRIVATE_KEY: /keys/ctf_id_ed25519
-      SSH_PUBLIC_KEY: /keys/ctf_id_ed25519.pub
-      FLAG_WEB01: ${FLAG_WEB01}
-      FLAG_WEB02: ${FLAG_WEB02}
-      FLAG_WEB03: ${FLAG_WEB03}
-      FLAG_LINUX01: ${FLAG_LINUX01}
-      FLAG_LINUX02: ${FLAG_LINUX02}
-      FLAG_LINUX03: ${FLAG_LINUX03}
+      FLAG_HASHES_FILE: /hashes/flags.env
+      SSH_RESET_PRIVATE_KEY: /keys/ctf_reset_id_ed25519
+      RESET_TIMEOUT: "30"
     volumes:
       - ctf-data:/data
       - ctf-keys:/keys:ro
+      - ctf-hashes:/hashes:ro
     networks:
       - ctf-network
 
   web01:
     build: ./challenges/web/01-sqli
+    depends_on:
+      ctf-flaggen:
+        condition: service_completed_successfully
     ports:
       - "8001:8001"
     environment:
-      FLAG_WEB01: ${FLAG_WEB01}
       WEB01_SECRET: ${WEB01_SECRET}
+    volumes:
+      - flag-web01:/flag:ro
     networks:
       - ctf-network
     restart: unless-stopped
 
   web02:
     build: ./challenges/web/02-idor
+    depends_on:
+      ctf-flaggen:
+        condition: service_completed_successfully
     ports:
       - "8002:8002"
     environment:
-      FLAG_WEB02: ${FLAG_WEB02}
       WEB02_SECRET: ${WEB02_SECRET}
+    volumes:
+      - flag-web02:/flag:ro
     networks:
       - ctf-network
     restart: unless-stopped
 
   web03:
     build: ./challenges/web/03-file-upload
+    depends_on:
+      ctf-flaggen:
+        condition: service_completed_successfully
     ports:
       - "8003:8003"
-    environment:
-      FLAG_WEB03: ${FLAG_WEB03}
+    volumes:
+      - flag-web03:/flag:ro
     networks:
       - ctf-network
     restart: unless-stopped
@@ -70,12 +96,19 @@ services:
     depends_on:
       ctf-keygen:
         condition: service_completed_successfully
+      ctf-flaggen:
+        condition: service_completed_successfully
     cap_add:
       - NET_ADMIN
-    environment:
-      FLAG_LINUX01: ${FLAG_LINUX01}
+    ports:
+      - "2221:22"
     volumes:
-      - ctf-pub:/keys:ro
+      - ctf-reset-pub:/keys:ro
+      - flag-linux01:/flag:ro
+      - ./challenges/linux/01-enumeration:/base:ro
+      - ./challenges/linux/01-enumeration/reset.sh:/usr/local/bin/reset.sh:ro
+      - ./challenges/linux/01-enumeration/entrypoint.sh:/entrypoint.sh:ro
+      - ./challenges/linux/01-enumeration/fw.sh:/fw.sh:ro
     networks:
       - ctf-network
     restart: unless-stopped
@@ -85,12 +118,19 @@ services:
     depends_on:
       ctf-keygen:
         condition: service_completed_successfully
+      ctf-flaggen:
+        condition: service_completed_successfully
     cap_add:
       - NET_ADMIN
-    environment:
-      FLAG_LINUX02: ${FLAG_LINUX02}
+    ports:
+      - "2222:22"
     volumes:
-      - ctf-pub:/keys:ro
+      - ctf-reset-pub:/keys:ro
+      - flag-linux02:/flag:ro
+      - ./challenges/linux/02-privesc:/base:ro
+      - ./challenges/linux/02-privesc/reset.sh:/usr/local/bin/reset.sh:ro
+      - ./challenges/linux/02-privesc/entrypoint.sh:/entrypoint.sh:ro
+      - ./challenges/linux/02-privesc/fw.sh:/fw.sh:ro
     networks:
       - ctf-network
     restart: unless-stopped
@@ -100,20 +140,34 @@ services:
     depends_on:
       ctf-keygen:
         condition: service_completed_successfully
+      ctf-flaggen:
+        condition: service_completed_successfully
     cap_add:
       - NET_ADMIN
-    environment:
-      FLAG_LINUX03: ${FLAG_LINUX03}
+    ports:
+      - "2223:22"
     volumes:
-      - ctf-pub:/keys:ro
+      - ctf-reset-pub:/keys:ro
+      - flag-linux03:/flag:ro
+      - ./challenges/linux/03-advanced:/base:ro
+      - ./challenges/linux/03-advanced/reset.sh:/usr/local/bin/reset.sh:ro
+      - ./challenges/linux/03-advanced/entrypoint.sh:/entrypoint.sh:ro
+      - ./challenges/linux/03-advanced/fw.sh:/fw.sh:ro
     networks:
       - ctf-network
     restart: unless-stopped
 
 volumes:
   ctf-keys:
-  ctf-pub:
+  ctf-reset-pub:
   ctf-data:
+  ctf-hashes:
+  flag-web01:
+  flag-web02:
+  flag-web03:
+  flag-linux01:
+  flag-linux02:
+  flag-linux03:
 
 networks:
   ctf-network:

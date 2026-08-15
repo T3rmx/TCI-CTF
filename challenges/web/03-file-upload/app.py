@@ -4,7 +4,8 @@ from flask import Flask, abort, render_template, render_template_string, request
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-FLAG = os.environ["FLAG_WEB03"]
+with open("/flag/flag.txt") as _f:
+    FLAG = _f.read().strip()
 UPLOAD_DIR = os.environ.get("WEB03_UPLOAD_DIR", "/app/uploads")
 FLAG_FILE = os.environ.get("WEB03_FLAG_FILE", "/app/flag.txt")
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".txt", ".md", ".html"}

@@ -17,12 +17,13 @@ Escalate to root via a misconfigured cron job and read the flag.
 
 ## Target
 
-In-browser SSH terminal on the challenge page.
+`ssh player@localhost -p 2223` (password `playerctf!`)
 
 ## Rules
 
 - Single flag. The checker only accepts `TCI{...}` flags.
-- The target is the terminal session only.
+- The target is your SSH session to the box.
+- Use the Reset Challenge button on the challenge page to start over.
 
 ## Hints
 

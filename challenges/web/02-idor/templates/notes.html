@@ -5,6 +5,7 @@
   <main>
     <h1>Shared Notes</h1>
     <p class="muted">Signed in as <strong>{{ user }}</strong> (id {{ uid }}) &middot; <a href="/logout">logout</a></p>
+    <p>Viewing notes for user id <strong>{{ view_uid }}</strong> <span class="muted">&mdash; change the id in the URL (e.g. <code>?user_id=1</code>)</span></p>
     {% if notes %}
       {% for n in notes %}
         <div class="note">

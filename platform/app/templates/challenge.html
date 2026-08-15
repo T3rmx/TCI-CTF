@@ -1,10 +1,5 @@
 {% extends "base.html" %}
 {% block title %}{{ c.name }} — TCI CTF{% endblock %}
-{% block head %}
-  {% if c.kind == 'linux' %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/xterm.css') }}">
-  {% endif %}
-{% endblock %}
 {% block content %}
   <nav class="crumbs"><a href="/">&larr; All challenges</a></nav>
 
@@ -49,10 +44,12 @@
 
   {% if c.kind == 'linux' %}
     <section class="box">
-      <h2>Terminal</h2>
-      <p class="muted">Open the in-browser SSH terminal to start attacking.</p>
-      <div id="terminal" class="terminal"></div>
-      <p id="terminal-status" class="status"></p>
+      <h2>Connect</h2>
+      <p class="muted">Use your own SSH client from the host, then attack the box.</p>
+      <pre><code>ssh {{ meta.user }}@localhost -p {{ meta.ssh_port }}</code></pre>
+      <p class="muted">Password: <code>{{ meta.password }}</code></p>
+      <p><button id="reset-btn" type="button">Reset Challenge</button></p>
+      <p id="reset-status" class="status"></p>
     </section>
   {% endif %}
 
@@ -68,9 +65,4 @@
 {% block scripts %}
   <script>window.CHALLENGE_ID = "{{ c.id }}";</script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
-  {% if c.kind == 'linux' %}
-    <script src="{{ url_for('static', filename='vendor/xterm.js') }}"></script>
-    <script src="{{ url_for('static', filename='vendor/fit.js') }}"></script>
-    <script src="{{ url_for('static', filename='terminal.js') }}"></script>
-  {% endif %}
 {% endblock %}

@@ -5,7 +5,8 @@ from flask import Flask, redirect, render_template, request, session, url_for
 
 app = Flask(__name__)
 app.secret_key = os.environ["WEB01_SECRET"]
-FLAG = os.environ["FLAG_WEB01"]
+with open("/flag/flag.txt") as _f:
+    FLAG = _f.read().strip()
 DB = os.environ.get("WEB01_DB", "/data/app.db")
 
 

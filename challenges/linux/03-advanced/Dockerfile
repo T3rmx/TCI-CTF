@@ -19,7 +19,8 @@ RUN chmod 644 /etc/crontabs/root
 
 COPY entrypoint.sh /entrypoint.sh
 COPY fw.sh /fw.sh
-RUN chmod +x /entrypoint.sh /fw.sh
+COPY reset.sh /usr/local/bin/reset.sh
+RUN chmod +x /entrypoint.sh /fw.sh /usr/local/bin/reset.sh
 
 EXPOSE 22
 

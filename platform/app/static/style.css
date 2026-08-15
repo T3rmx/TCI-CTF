@@ -102,10 +102,7 @@ footer { text-align: center; color: var(--muted); padding: 30px; font-size: 12px
 .muted { color: var(--muted); }
 code { background: #0b0d11; padding: 2px 6px; border-radius: 4px; }
 
-.terminal { height: 360px; background: #000; border-radius: 6px; padding: 4px; }
 .status { margin-top: 8px; font-size: 12px; }
-.status.connected { color: var(--accent); }
-.status.failed { color: var(--red); }
 
 #submit-form { display: flex; gap: 10px; }
 #flag-input {
