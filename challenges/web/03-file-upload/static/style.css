@@ -1,0 +1,9 @@
+:root { --bg: #0f1115; --fg: #d7dce4; --panel: #161a22; --accent: #4cc38a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: sans-serif; }
+main { max-width: 520px; margin: 60px auto; background: var(--panel); padding: 24px; border-radius: 8px; }
+h1 { margin-top: 0; }
+.muted { color: #8b94a3; }
+.error { color: #e06c75; }
+.ok { color: var(--accent); }
+button { background: var(--accent); border: 0; padding: 8px 16px; border-radius: 4px; font-weight: 700; cursor: pointer; }

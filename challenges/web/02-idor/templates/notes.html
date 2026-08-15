@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><title>Notes</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <main>
+    <h1>Shared Notes</h1>
+    <p class="muted">Signed in as <strong>{{ user }}</strong> (id {{ uid }}) &middot; <a href="/logout">logout</a></p>
+    {% if notes %}
+      {% for n in notes %}
+        <div class="note">
+          <h3>{{ n.title }}</h3>
+          <p>{{ n.body }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No notes for this user.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

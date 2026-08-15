@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Challenges — TCI CTF{% endblock %}
+{% block content %}
+  <h1>Challenges</h1>
+  {% for category, items in grouped.items() %}
+    <section class="category">
+      <h2>{{ category }}</h2>
+      <div class="cards">
+        {% for c in items %}
+          <a class="card {{ 'solved' if c.id in solved }}" href="/challenge/{{ c.id }}">
+            <div class="card-top">
+              <span class="id">{{ c.id }}</span>
+              <span class="points">{{ c.points }} pts</span>
+            </div>
+            <h3>{{ c.name }}</h3>
+            <div class="card-meta">
+              <span class="difficulty {{ c.difficulty|lower|replace('-', '') }}">{{ c.difficulty }}</span>
+              {% if c.id in solved %}<span class="solved-badge">Solved</span>{% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% endblock %}

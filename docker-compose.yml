@@ -1,0 +1,121 @@
+name: tci-ctf
+
+services:
+  ctf-keygen:
+    build: ./platform/keygen
+    volumes:
+      - ctf-keys:/keys
+      - ctf-pub:/pub
+    networks:
+      - ctf-network
+    restart: "no"
+
+  ctf-platform:
+    build: ./platform
+    depends_on:
+      ctf-keygen:
+        condition: service_completed_successfully
+    ports:
+      - "8080:8080"
+    environment:
+      CTF_DB_PATH: /data/ctf.db
+      SSH_PRIVATE_KEY: /keys/ctf_id_ed25519
+      SSH_PUBLIC_KEY: /keys/ctf_id_ed25519.pub
+      FLAG_WEB01: ${FLAG_WEB01}
+      FLAG_WEB02: ${FLAG_WEB02}
+      FLAG_WEB03: ${FLAG_WEB03}
+      FLAG_LINUX01: ${FLAG_LINUX01}
+      FLAG_LINUX02: ${FLAG_LINUX02}
+      FLAG_LINUX03: ${FLAG_LINUX03}
+    volumes:
+      - ctf-data:/data
+      - ctf-keys:/keys:ro
+    networks:
+      - ctf-network
+
+  web01:
+    build: ./challenges/web/01-sqli
+    ports:
+      - "8001:8001"
+    environment:
+      FLAG_WEB01: ${FLAG_WEB01}
+      WEB01_SECRET: ${WEB01_SECRET}
+    networks:
+      - ctf-network
+    restart: unless-stopped
+
+  web02:
+    build: ./challenges/web/02-idor
+    ports:
+      - "8002:8002"
+    environment:
+      FLAG_WEB02: ${FLAG_WEB02}
+      WEB02_SECRET: ${WEB02_SECRET}
+    networks:
+      - ctf-network
+    restart: unless-stopped
+
+  web03:
+    build: ./challenges/web/03-file-upload
+    ports:
+      - "8003:8003"
+    environment:
+      FLAG_WEB03: ${FLAG_WEB03}
+    networks:
+      - ctf-network
+    restart: unless-stopped
+
+  linux01:
+    build: ./challenges/linux/01-enumeration
+    depends_on:
+      ctf-keygen:
+        condition: service_completed_successfully
+    cap_add:
+      - NET_ADMIN
+    environment:
+      FLAG_LINUX01: ${FLAG_LINUX01}
+    volumes:
+      - ctf-pub:/keys:ro
+    networks:
+      - ctf-network
+    restart: unless-stopped
+
+  linux02:
+    build: ./challenges/linux/02-privesc
+    depends_on:
+      ctf-keygen:
+        condition: service_completed_successfully
+    cap_add:
+      - NET_ADMIN
+    environment:
+      FLAG_LINUX02: ${FLAG_LINUX02}
+    volumes:
+      - ctf-pub:/keys:ro
+    networks:
+      - ctf-network
+    restart: unless-stopped
+
+  linux03:
+    build: ./challenges/linux/03-advanced
+    depends_on:
+      ctf-keygen:
+        condition: service_completed_successfully
+    cap_add:
+      - NET_ADMIN
+    environment:
+      FLAG_LINUX03: ${FLAG_LINUX03}
+    volumes:
+      - ctf-pub:/keys:ro
+    networks:
+      - ctf-network
+    restart: unless-stopped
+
+volumes:
+  ctf-keys:
+  ctf-pub:
+  ctf-data:
+
+networks:
+  ctf-network:
+    name: ctf-network
+    driver: bridge

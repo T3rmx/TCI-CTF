@@ -1,0 +1,11 @@
+<!doctype html>
+<html>
+<head><title>Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <main>
+    <h1>Welcome, {{ user }}</h1>
+    <p>You are authenticated to the internal portal.</p>
+    <p>Flag: <code>{{ flag }}</code></p>
+  </main>
+</body>
+</html>

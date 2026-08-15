@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ c.name }} — TCI CTF{% endblock %}
+{% block head %}
+  {% if c.kind == 'linux' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/xterm.css') }}">
+  {% endif %}
+{% endblock %}
+{% block content %}
+  <nav class="crumbs"><a href="/">&larr; All challenges</a></nav>
+
+  <div class="challenge-header">
+    <h1>{{ c.name }}</h1>
+    <div class="challenge-meta">
+      <span class="badge category">{{ c.category }}</span>
+      <span class="badge difficulty {{ c.difficulty|lower|replace('-', '') }}">{{ c.difficulty }}</span>
+      <span class="badge points">{{ c.points }} pts</span>
+      {% if solved %}<span class="badge solved">Solved</span>{% endif %}
+    </div>
+  </div>
+
+  <section class="box">
+    <h2>Description</h2>
+    <p>{{ c.description }}</p>
+  </section>
+
+  <section class="box">
+    <h2>Objective</h2>
+    <p>{{ c.objective }}</p>
+  </section>
+
+  <section class="box">
+    <h2>Target</h2>
+    <p><code>{{ c.target }}</code></p>
+  </section>
+
+  <section class="box">
+    <h2>Rules</h2>
+    <p>{{ c.rules }}</p>
+  </section>
+
+  {% if hints %}
+    <section class="box">
+      <h2>Hints</h2>
+      <ul>
+        {% for h in hints %}<li>{{ h }}</li>{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if c.kind == 'linux' %}
+    <section class="box">
+      <h2>Terminal</h2>
+      <p class="muted">Open the in-browser SSH terminal to start attacking.</p>
+      <div id="terminal" class="terminal"></div>
+      <p id="terminal-status" class="status"></p>
+    </section>
+  {% endif %}
+
+  <section class="box">
+    <h2>Submit Flag</h2>
+    <form id="submit-form" autocomplete="off">
+      <input type="text" id="flag-input" placeholder="TCI{...}" required>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="result" class="result"></p>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script>window.CHALLENGE_ID = "{{ c.id }}";</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% if c.kind == 'linux' %}
+    <script src="{{ url_for('static', filename='vendor/xterm.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/fit.js') }}"></script>
+    <script src="{{ url_for('static', filename='terminal.js') }}"></script>
+  {% endif %}
+{% endblock %}

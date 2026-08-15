@@ -1,0 +1,134 @@
+:root {
+  --bg: #0f1115;
+  --panel: #161a22;
+  --border: #262c38;
+  --fg: #d7dce4;
+  --muted: #8b94a3;
+  --accent: #4cc38a;
+  --accent-dim: #2e7d59;
+  --red: #e06c75;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+}
+
+.brand { font-size: 18px; font-weight: 700; color: var(--fg); text-decoration: none; }
+.brand span { color: var(--accent); font-size: 12px; font-weight: 400; margin-left: 6px; }
+
+header nav { display: flex; align-items: center; gap: 18px; }
+header nav a { color: var(--muted); text-decoration: none; }
+header nav a:hover { color: var(--fg); }
+.score { color: var(--muted); font-size: 14px; }
+.score strong { color: var(--accent); }
+
+main { max-width: 880px; margin: 0 auto; padding: 24px; }
+
+h1 { font-size: 22px; margin: 0 0 18px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 8px; }
+h3 { margin: 6px 0; font-size: 16px; }
+
+footer { text-align: center; color: var(--muted); padding: 30px; font-size: 12px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+
+.card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: var(--accent-dim); }
+.card.solved { border-color: var(--accent-dim); }
+
+.card-top { display: flex; justify-content: space-between; font-size: 12px; }
+.id { color: var(--muted); }
+.points { color: var(--accent); }
+
+.card-meta { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+
+.difficulty, .badge, .solved-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.difficulty.easy, .badge.difficulty.easy { color: var(--accent); border-color: var(--accent-dim); }
+.difficulty.easymedium { color: #d7b26c; border-color: #6c5a2e; }
+.difficulty.medium { color: #d7b26c; border-color: #6c5a2e; }
+.difficulty.hard { color: var(--red); border-color: #7a3f45; }
+.solved-badge, .badge.solved { color: #0f1115; background: var(--accent); border-color: var(--accent); }
+
+.category h2 { margin-top: 26px; }
+
+.crumbs a { color: var(--muted); text-decoration: none; font-size: 13px; }
+.crumbs a:hover { color: var(--fg); }
+
+.challenge-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.challenge-header h1 { margin: 0; }
+.challenge-meta { display: flex; gap: 8px; }
+
+.box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.box p { margin: 0; }
+.muted { color: var(--muted); }
+code { background: #0b0d11; padding: 2px 6px; border-radius: 4px; }
+
+.terminal { height: 360px; background: #000; border-radius: 6px; padding: 4px; }
+.status { margin-top: 8px; font-size: 12px; }
+.status.connected { color: var(--accent); }
+.status.failed { color: var(--red); }
+
+#submit-form { display: flex; gap: 10px; }
+#flag-input {
+  flex: 1;
+  background: #0b0d11;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: inherit;
+}
+button {
+  background: var(--accent);
+  color: #0f1115;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+
+.result { margin-top: 10px; font-weight: 700; }
+.result.correct { color: var(--accent); }
+.result.wrong { color: var(--red); }

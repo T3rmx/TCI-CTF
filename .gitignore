@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime data
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Secrets and runtime flags
+*.pem
+*.key
+.ssh/
+secrets/
+.env
+
+# Docker / compose
+docker-compose.override.yml
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
